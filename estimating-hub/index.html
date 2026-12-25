@@ -255,6 +255,35 @@
             display: block;
         }
 
+        .new-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            background: #dc2626;
+            border-radius: 999px;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            line-height: 1.3;
+            vertical-align: middle;
+        }
+
+        .tab-button .new-tag {
+            margin-left: 4px;
+        }
+
+        .tool-icon.has-tag {
+            position: relative;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tool-icon.has-tag .new-tag {
+            position: absolute;
+            top: -10px;
+            left: calc(100% - 8px);
+        }
+
         .tool-card h2 {
             font-size: 1.8rem;
             font-weight: 700;
@@ -472,10 +501,10 @@
     <div class="container">
         <div class="tabs-header">
             <button class="tab-button active" data-tab="home" onclick="openTab(event, 'home')">Home</button>
+            <button class="tab-button" data-tab="utility-lookup" onclick="openTab(event, 'utility-lookup')">Utility Lookup <span class="new-tag">New</span></button>
             <button class="tab-button" data-tab="wirecalc-v3" onclick="openTab(event, 'wirecalc-v3')">WireCalc V3</button>
             <button class="tab-button" data-tab="site-lighting" onclick="openTab(event, 'site-lighting')">Site Lighting Calc</button>
             <button class="tab-button" data-tab="backcalc" onclick="openTab(event, 'backcalc')">BackCalc</button>
-            <button class="tab-button" data-tab="utility-lookup" onclick="openTab(event, 'utility-lookup')">Utility Lookup</button>
             <a hidden href="https://pka-git-master-sb-express-projects.vercel.app/dashboard" target="_blank" class="tab-button">SubFlow Dashboard ↗</a>
         </div>
 
@@ -488,6 +517,16 @@
                     </p>
                 </div>
                 <div class="tools-grid">
+                    <!-- Utility Lookup -->
+                    <button class="tool-card" onclick="openTab(null, 'utility-lookup')">
+                        <span class="tool-icon has-tag"><svg viewBox="0 0 80 64" width="75" height="60" aria-hidden="true" style="display: block; margin: 0 auto;"><path d="M0 12Q5 12 9 9.5M35 9.5Q48 19 53 17.5M71 17.5Q76 20 80 20M0 23Q8 24 13.5 21.5M30.5 21.5Q46 31 55.5 27M68.5 27Q75 30 80 30" fill="none" stroke="#1f2937" stroke-width="1.4"/><g transform="translate(22 5.5) scale(1)"><path d="M-2.5 0h5l1 58h-7z" fill="#7c4a21"/><path d="M-17 9h34v4.5h-34zM-12 21h24v4h-24z" fill="#5b3413"/><path d="M-15 4h4v5h-4zM11 4h4v5h-4zM-10.5 16.5h4v4.5h-4zM6.5 16.5h4v4.5h-4z" fill="#64748b"/><rect x="4" y="29" width="8" height="12" rx="2" fill="#94a3b8"/></g><g transform="translate(62 14) scale(0.8)"><path d="M-2.5 0h5l1 58h-7z" fill="#7c4a21"/><path d="M-17 9h34v4.5h-34zM-12 21h24v4h-24z" fill="#5b3413"/><path d="M-15 4h4v5h-4zM11 4h4v5h-4zM-10.5 16.5h4v4.5h-4zM6.5 16.5h4v4.5h-4z" fill="#64748b"/><rect x="4" y="29" width="8" height="12" rx="2" fill="#94a3b8"/></g></svg><span class="new-tag">New</span></span>
+                        <h2>Utility Lookup</h2>
+                        <p>Type a New York or New Jersey address to see its electric utility and whether lines there are usually overhead or underground.</p>
+                        <div class="tool-footer">
+                            <span class="tool-cta">Open Tool <span class="arrow">→</span></span>
+                        </div>
+                    </button>
+
                     <!-- WireCalc V3 -->
                     <button class="tool-card" onclick="openTab(null, 'wirecalc-v3')">
                         <span class="tool-icon">⚡</span>
@@ -513,16 +552,6 @@
                         <span class="tool-icon">💰</span>
                         <h2>BackCalc</h2>
                         <p>Reverse-engineer pricing. Input a target price and break down labor vs. material costs instantly.</p>
-                        <div class="tool-footer">
-                            <span class="tool-cta">Open Tool <span class="arrow">→</span></span>
-                        </div>
-                    </button>
-
-                    <!-- Utility Lookup -->
-                    <button class="tool-card" onclick="openTab(null, 'utility-lookup')">
-                        <span class="tool-icon"><svg viewBox="0 0 80 64" width="75" height="60" aria-hidden="true" style="display: block; margin: 0 auto;"><path d="M0 12Q5 12 9 9.5M35 9.5Q48 19 53 17.5M71 17.5Q76 20 80 20M0 23Q8 24 13.5 21.5M30.5 21.5Q46 31 55.5 27M68.5 27Q75 30 80 30" fill="none" stroke="#1f2937" stroke-width="1.4"/><g transform="translate(22 5.5) scale(1)"><path d="M-2.5 0h5l1 58h-7z" fill="#7c4a21"/><path d="M-17 9h34v4.5h-34zM-12 21h24v4h-24z" fill="#5b3413"/><path d="M-15 4h4v5h-4zM11 4h4v5h-4zM-10.5 16.5h4v4.5h-4zM6.5 16.5h4v4.5h-4z" fill="#64748b"/><rect x="4" y="29" width="8" height="12" rx="2" fill="#94a3b8"/></g><g transform="translate(62 14) scale(0.8)"><path d="M-2.5 0h5l1 58h-7z" fill="#7c4a21"/><path d="M-17 9h34v4.5h-34zM-12 21h24v4h-24z" fill="#5b3413"/><path d="M-15 4h4v5h-4zM11 4h4v5h-4zM-10.5 16.5h4v4.5h-4zM6.5 16.5h4v4.5h-4z" fill="#64748b"/><rect x="4" y="29" width="8" height="12" rx="2" fill="#94a3b8"/></g></svg></span>
-                        <h2>Utility Lookup</h2>
-                        <p>Type a New York or New Jersey address to see its electric utility and whether lines there are usually overhead or underground.</p>
                         <div class="tool-footer">
                             <span class="tool-cta">Open Tool <span class="arrow">→</span></span>
                         </div>

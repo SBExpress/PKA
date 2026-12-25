@@ -5,6 +5,7 @@
 - Moved the logo and title to a slim panel on the side. The tabs stay on top.
 - On phones, the logo and title show only on the Home tab.
 - Moved the footer text into the side panel.
+- Put Utility Lookup first among the tools and marked it as new.
 - Added this list of versions. Click the version number to open it.
 
 ## Version 2.0 (06.26.26)
