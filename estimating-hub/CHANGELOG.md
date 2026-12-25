@@ -2,9 +2,10 @@
 
 ## Version 3.0 (12.25.26)
 - Removed the large header so each tool gets more of the screen.
-- Moved the logo and title to a slim panel on the side. The tabs stay on top.
-- On phones, the logo and title show only on the Home tab.
-- Moved the footer text into the side panel.
+- Moved the title, logos and footer text to a slim panel on the side. The tabs stay on top.
+- Added an Electricians Hub logo. Click it to go to Home.
+- On phones, the title and logos show only on the Home tab.
+- Drew new icons for WireCalc and Site Lighting Calc.
 - Put Utility Lookup first among the tools and marked it as new.
 - Added this list of versions. Click the version number to open it.
 

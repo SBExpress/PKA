@@ -39,14 +39,48 @@
             display: block;
             width: 100%;
             height: auto;
+            margin-top: 12px;
         }
 
         .hub-title h1 {
-            font-size: 1.2rem;
-            line-height: 1.2;
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+
+        .hub-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            background: none;
+            border: none;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .hub-logo svg {
+            display: block;
+            width: 60px;
+            height: 60px;
+            transition: transform 0.2s ease;
+        }
+
+        .hub-logo:hover svg {
+            transform: scale(1.06);
+        }
+
+        .hub-name {
+            font-size: 1.35rem;
             font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
             color: #0f172a;
-            margin: 14px 0 6px;
+        }
+
+        .hub-name span {
+            display: block;
+            color: #dc2626;
         }
 
         .hub-title p {
@@ -441,12 +475,27 @@
             }
 
             .logo {
-                width: 92px;
+                width: 84px;
+                margin: 0;
             }
 
             .hub-title h1 {
-                font-size: 1rem;
                 margin: 0;
+            }
+
+            .hub-logo {
+                flex-direction: row;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .hub-logo svg {
+                width: 40px;
+                height: 40px;
+            }
+
+            .hub-name {
+                font-size: 1.05rem;
             }
 
             .hub-title p,
@@ -455,6 +504,9 @@
             }
 
             .side-footer {
+                display: flex;
+                align-items: center;
+                gap: 8px;
                 margin: 0 0 0 auto;
                 padding: 0;
             }
@@ -487,14 +539,19 @@
 </head>
 <body>
     <aside class="side-panel">
-        <img src="logo.png" alt="Express Electric Inc." class="logo">
         <div class="hub-title">
-            <h1>Electricians Hub</h1>
+            <h1>
+                <button type="button" class="hub-logo" aria-label="Electricians Hub, go to Home" onclick="openTab(null, 'home')">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3L57.1 17.5V46.5L32 61L6.9 46.5V17.5Z" fill="#0f172a" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/><path d="M32 9.5L51.5 20.8V43.2L32 54.5L12.5 43.2V20.8Z" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/><path d="M36 14L20.5 35H30L27.5 50L43.5 28.5H33.5Z" fill="#ffffff"/></svg>
+                    <span class="hub-name">Electricians<span>Hub</span></span>
+                </button>
+            </h1>
             <p>Daily calculators for estimators and project managers</p>
         </div>
         <div class="side-footer">
             <button type="button" class="version-button" onclick="openVersions()">Version 3.0 (12.25.26)</button>
             <p class="copyright">Built for contractors, by contractors.<br>&copy; 2026 Shaya Birnbaum</p>
+            <img src="logo.png" alt="Express Electric Inc." class="logo">
         </div>
     </aside>
 
@@ -529,7 +586,7 @@
 
                     <!-- WireCalc V3 -->
                     <button class="tool-card" onclick="openTab(null, 'wirecalc-v3')">
-                        <span class="tool-icon">⚡</span>
+                        <span class="tool-icon"><svg viewBox="0 0 80 64" width="75" height="60" aria-hidden="true" style="display: block; margin: 0 auto;"><path d="M68 9h9M68 32h9M68 55h9" stroke="#c2703d" stroke-width="3" stroke-linecap="round"/><path d="M2 18H40A5 14 0 0 1 40 46H2Z" fill="#94a3b8"/><path d="M2 22H42" stroke="#e2e8f0" stroke-width="4"/><path d="M2 43H42" stroke="#64748b" stroke-width="5"/><path d="M10 14.5h12v35H10z" fill="#64748b"/><path d="M10 19h12" stroke="#cbd5e1" stroke-width="4"/><ellipse cx="41" cy="32" rx="6" ry="14" fill="#cbd5e1"/><ellipse cx="41" cy="32" rx="4" ry="11" fill="#1f2937"/><g fill="none" stroke-width="5"><path d="M40 27C54 27 54 9 68 9" stroke="#111827"/><path d="M40 32H68" stroke="#dc2626"/><path d="M40 37C54 37 54 55 68 55" stroke="#2563eb"/></g></svg></span>
                         <h2>WireCalc V3</h2>
                         <p>NEC compliant wire and conduit sizes based on amps and run length.</p>
                         <div class="tool-footer">
@@ -539,7 +596,7 @@
 
                     <!-- Site Lighting Calc -->
                     <button class="tool-card" onclick="openTab(null, 'site-lighting')">
-                        <span class="tool-icon">📱</span>
+                        <span class="tool-icon"><svg viewBox="0 0 80 64" width="75" height="60" aria-hidden="true" style="display: block; margin: 0 auto;"><path d="M5 13L-1 58H24L15 13ZM37 13L28 58H53L47 13Z" fill="#fde68a"/><path d="M57 27L52 58H69L64 27Z" fill="#fef3c7"/><path d="M0 60H80" stroke="#64748b" stroke-width="3"/><path d="M26 6V59M10 8H42" stroke="#1f2937" stroke-width="3.5"/><path d="M22 53h8v6h-8z" fill="#64748b"/><path d="M3 6h14v6H3zM35 6h14v6H35z" fill="#1f2937"/><path d="M5 12h10v2H5zM37 12h10v2H37z" fill="#f59e0b"/><path d="M73 22V59M60 23.5H73" stroke="#475569" stroke-width="2.6"/><path d="M55 21.5h11v4.5H55z" fill="#475569"/><path d="M57 26h7v1.6h-7z" fill="#f59e0b"/><path d="M70 54h6v5h-6z" fill="#94a3b8"/></svg></span>
                         <h2>Site Lighting Calc</h2>
                         <p>Get accurate wire sizes for site lighting based on length of run between light fixtures.</p>
                         <div class="tool-footer">
@@ -572,7 +629,7 @@
                 <div class="legacy-tools">
                     <p>Legacy versions</p>
                     <button class="tool-card small" onclick="openTab(null, 'classic-wirecalc')">
-                        <span class="tool-icon">⚡</span>
+                        <span class="tool-icon"><svg viewBox="0 0 80 64" width="45" height="36" aria-hidden="true" style="display: block; margin: 0 auto;"><path d="M68 9h9M68 32h9M68 55h9" stroke="#c2703d" stroke-width="3" stroke-linecap="round"/><path d="M2 18H40A5 14 0 0 1 40 46H2Z" fill="#94a3b8"/><path d="M2 22H42" stroke="#e2e8f0" stroke-width="4"/><path d="M2 43H42" stroke="#64748b" stroke-width="5"/><path d="M10 14.5h12v35H10z" fill="#64748b"/><path d="M10 19h12" stroke="#cbd5e1" stroke-width="4"/><ellipse cx="41" cy="32" rx="6" ry="14" fill="#cbd5e1"/><ellipse cx="41" cy="32" rx="4" ry="11" fill="#1f2937"/><g fill="none" stroke-width="5"><path d="M40 27C54 27 54 9 68 9" stroke="#111827"/><path d="M40 32H68" stroke="#dc2626"/><path d="M40 37C54 37 54 55 68 55" stroke="#2563eb"/></g></svg></span>
                         <h2>Classic WireCalc</h2>
                         <p>Original version</p>
                         <div class="tool-footer">
