@@ -1,5 +1,9 @@
 # Electricians Hub versions
 
+## Version 3.1 (12.25.26)
+- Added plus and minus buttons that zoom the open tool. The tabs and side panel stay the same size.
+- Each tool remembers its own zoom level. On a computer, click the percentage to go back to 100%.
+
 ## Version 3.0 (12.25.26)
 - Removed the large header so each tool gets more of the screen.
 - Moved the title, logos and footer text to a slim panel on the side. The tabs stay on top.

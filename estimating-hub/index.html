@@ -174,12 +174,55 @@
             flex-direction: column;
         }
 
-        .tabs-header {
+        .top-row {
             background: #ffffff;
             border-bottom: 2px solid #e2e8f0;
             display: flex;
-            gap: 0;
+            align-items: center;
             flex-shrink: 0;
+        }
+
+        .zoom {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 4px;
+            padding: 0 12px;
+        }
+
+        .zoom button {
+            height: 34px;
+            min-width: 34px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 1.2rem;
+            line-height: 1;
+            color: #0f172a;
+            cursor: pointer;
+        }
+
+        .zoom button:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
+
+        .zoom button:disabled {
+            color: #cbd5e1;
+            cursor: default;
+        }
+
+        .zoom .zoom-level {
+            min-width: 54px;
+            border-color: transparent;
+            font-size: 0.9rem;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 0;
+            flex: 1;
+            min-width: 0;
             padding: 0 12px;
             overflow-x: auto;
         }
@@ -211,6 +254,7 @@
             display: none;
             flex: 1;
             min-height: 0;
+            overflow: hidden;
             background: #ffffff;
         }
 
@@ -218,9 +262,13 @@
             display: flex;
         }
 
+        /* --zoom is set per tool. The frame is laid out smaller or larger, then scaled to fill the same space */
         .tab-iframe {
-            width: 100%;
-            height: 100%;
+            flex: none;
+            width: calc(100% / var(--zoom, 1));
+            height: calc(100% / var(--zoom, 1));
+            transform: scale(var(--zoom, 1));
+            transform-origin: 0 0;
             border: none;
             background: #ffffff;
         }
@@ -459,6 +507,19 @@
                 flex-direction: column;
             }
 
+            .zoom {
+                padding: 0 8px;
+            }
+
+            .zoom button {
+                height: 40px;
+                min-width: 40px;
+            }
+
+            .zoom .zoom-level {
+                display: none;
+            }
+
             /* On phones the panel is a slim strip on Home only, so an open tool gets the whole screen */
             .side-panel {
                 flex: none;
@@ -549,7 +610,7 @@
             <p>Daily calculators for estimators and project managers</p>
         </div>
         <div class="side-footer">
-            <button type="button" class="version-button" onclick="openVersions()">Version 3.0 (12.25.26)</button>
+            <button type="button" class="version-button" onclick="openVersions()">Version 3.1 (12.25.26)</button>
             <p class="copyright">Built for contractors, by contractors.<br>&copy; 2026 Shaya Birnbaum</p>
             <a href="https://expresselectricinc.com" target="_blank" rel="noopener">
                 <img src="logo.png" alt="Express Electric Inc. website (opens in a new tab)" class="logo">
@@ -558,13 +619,20 @@
     </aside>
 
     <div class="container">
-        <div class="tabs-header">
-            <button class="tab-button active" data-tab="home" onclick="openTab(event, 'home')">Home</button>
-            <button class="tab-button" data-tab="utility-lookup" onclick="openTab(event, 'utility-lookup')">Utility Lookup <span class="new-tag">New</span></button>
-            <button class="tab-button" data-tab="wirecalc-v3" onclick="openTab(event, 'wirecalc-v3')">WireCalc V3</button>
-            <button class="tab-button" data-tab="site-lighting" onclick="openTab(event, 'site-lighting')">Site Lighting Calc</button>
-            <button class="tab-button" data-tab="backcalc" onclick="openTab(event, 'backcalc')">BackCalc</button>
-            <a hidden href="https://pka-git-master-sb-express-projects.vercel.app/dashboard" target="_blank" class="tab-button">SubFlow Dashboard ↗</a>
+        <div class="top-row">
+            <div class="tabs-header">
+                <button class="tab-button active" data-tab="home" onclick="openTab(event, 'home')">Home</button>
+                <button class="tab-button" data-tab="utility-lookup" onclick="openTab(event, 'utility-lookup')">Utility Lookup <span class="new-tag">New</span></button>
+                <button class="tab-button" data-tab="wirecalc-v3" onclick="openTab(event, 'wirecalc-v3')">WireCalc V3</button>
+                <button class="tab-button" data-tab="site-lighting" onclick="openTab(event, 'site-lighting')">Site Lighting Calc</button>
+                <button class="tab-button" data-tab="backcalc" onclick="openTab(event, 'backcalc')">BackCalc</button>
+                <a hidden href="https://pka-git-master-sb-express-projects.vercel.app/dashboard" target="_blank" class="tab-button">SubFlow Dashboard ↗</a>
+            </div>
+            <div id="zoom" class="zoom" role="group" aria-label="Zoom this tool" hidden>
+                <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out" onclick="stepZoom(-1)">&minus;</button>
+                <button type="button" id="zoom-level" class="zoom-level" title="Back to 100%" onclick="setZoom(1)">100%</button>
+                <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in" onclick="stepZoom(1)">+</button>
+            </div>
         </div>
 
         <!-- Home Tab -->
@@ -704,8 +772,45 @@
             }
         }
 
+        // Each tool keeps its own zoom level, also after the page is closed
+        const zoomSteps = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
+        let openTool = null;
+
+        function readZoom(tool) {
+            try {
+                const saved = Number(localStorage.getItem('hub-zoom-' + tool));
+                return zoomSteps.includes(saved) ? saved : 1;
+            } catch (error) {
+                return 1;
+            }
+        }
+
+        function setZoom(level) {
+            const tool = document.getElementById(openTool);
+            tool.style.setProperty('--zoom', level);
+            tool.dataset.zoom = level;
+            document.getElementById('zoom-level').textContent = Math.round(level * 100) + '%';
+            document.getElementById('zoom-out').disabled = level === zoomSteps[0];
+            document.getElementById('zoom-in').disabled = level === zoomSteps.at(-1);
+            try {
+                localStorage.setItem('hub-zoom-' + openTool, level);
+            } catch (error) {
+                // Storage is off in this browser, so the level lasts until the page is closed
+            }
+        }
+
+        function stepZoom(direction) {
+            const current = Number(document.getElementById(openTool).dataset.zoom);
+            setZoom(zoomSteps[zoomSteps.indexOf(current) + direction]);
+        }
+
         function openTab(evt, tabName) {
             document.body.classList.toggle('tool-open', tabName !== 'home');
+            document.getElementById('zoom').hidden = tabName === 'home';
+            if (tabName !== 'home') {
+                openTool = tabName;
+                setZoom(Number(document.getElementById(tabName).dataset.zoom) || readZoom(tabName));
+            }
 
             // Hide all tab content
             const tabContents = document.querySelectorAll('.tab-content');
