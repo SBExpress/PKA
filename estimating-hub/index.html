@@ -15,52 +15,129 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
             background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
             color: #1a1a1a;
-            min-height: 100vh;
-        }
-
-        .top-bar {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 20px;
+            height: 100vh;
+            height: 100dvh;
             display: flex;
-            align-items: center;
-            gap: 40px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
         }
 
-        .logo-section {
-            flex-shrink: 0;
+        [hidden] {
+            display: none !important;
+        }
+
+        .side-panel {
+            flex: 0 0 168px;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 16px 14px;
+            overflow-y: auto;
         }
 
         .logo {
-            height: 80px;
-            object-fit: contain;
-            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
-        }
-
-        .hub-title {
-            flex-grow: 1;
+            display: block;
+            width: 100%;
+            height: auto;
         }
 
         .hub-title h1 {
-            font-size: 2rem;
+            font-size: 1.2rem;
+            line-height: 1.2;
             font-weight: 800;
-            background: linear-gradient(135deg, #0f172a 0%, #dc2626 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 4px;
+            color: #0f172a;
+            margin: 14px 0 6px;
         }
 
         .hub-title p {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
+            line-height: 1.45;
             color: #64748b;
         }
 
+        .side-footer {
+            margin-top: auto;
+            padding-top: 24px;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: #64748b;
+        }
+
+        .version-button {
+            display: block;
+            margin-bottom: 10px;
+            padding: 4px 0;
+            background: none;
+            border: none;
+            font: inherit;
+            font-weight: 600;
+            text-align: left;
+            color: #dc2626;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .version-button:hover {
+            color: #991b1b;
+        }
+
+        .versions {
+            width: min(560px, calc(100vw - 32px));
+            max-height: min(640px, calc(100vh - 48px));
+            margin: auto;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            color: #1a1a1a;
+            overflow-y: auto;
+        }
+
+        .versions::backdrop {
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .versions-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .versions-head h2 {
+            font-size: 1.3rem;
+        }
+
+        .versions-head button {
+            padding: 8px 14px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .versions h3 {
+            font-size: 1rem;
+            margin: 20px 0 8px;
+        }
+
+        .versions ul {
+            padding-left: 20px;
+        }
+
+        .versions li {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
         .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
         }
 
         .tabs-header {
@@ -68,12 +145,13 @@
             border-bottom: 2px solid #e2e8f0;
             display: flex;
             gap: 0;
-            padding: 0 20px;
+            flex-shrink: 0;
+            padding: 0 12px;
             overflow-x: auto;
         }
 
         .tab-button {
-            padding: 16px 24px;
+            padding: 12px 20px;
             background: none;
             border: none;
             font-size: 1rem;
@@ -97,7 +175,8 @@
 
         .tab-content {
             display: none;
-            height: calc(100vh - 250px);
+            flex: 1;
+            min-height: 0;
             background: #ffffff;
         }
 
@@ -116,7 +195,9 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 32px;
-            padding: 60px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
         }
 
         .tool-card {
@@ -310,46 +391,49 @@
             font-size: 0.75rem;
         }
 
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid #e2e8f0;
-            color: #94a3b8;
-            font-size: 0.9rem;
-            background: #ffffff;
-        }
-
-        .footer-logo {
-            max-width: 140px;
-            height: auto;
-            margin-bottom: 20px;
-            opacity: 0.85;
-            transition: opacity 0.3s ease;
-        }
-
-        .footer-logo:hover {
-            opacity: 1;
-        }
-
-        .copyright {
-            font-size: 0.85rem;
-            color: #64748b;
-            margin-top: 12px;
-        }
-
         @media (max-width: 768px) {
-            .top-bar {
+            body {
                 flex-direction: column;
-                gap: 20px;
-                text-align: center;
             }
 
-            .hub-title {
-                text-align: center;
+            /* On phones the panel is a slim strip on Home only, so an open tool gets the whole screen */
+            .side-panel {
+                flex: none;
+                flex-direction: row;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 16px;
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            body.tool-open .side-panel {
+                display: none;
+            }
+
+            .logo {
+                width: 92px;
             }
 
             .hub-title h1 {
-                font-size: 1.5rem;
+                font-size: 1rem;
+                margin: 0;
+            }
+
+            .hub-title p,
+            .side-footer .copyright {
+                display: none;
+            }
+
+            .side-footer {
+                margin: 0 0 0 auto;
+                padding: 0;
+            }
+
+            .version-button {
+                margin: 0;
+                padding: 8px 0;
+                text-align: right;
             }
 
             .tools-grid {
@@ -369,23 +453,21 @@
             .tool-card h2 {
                 font-size: 1.5rem;
             }
-
-            .tab-content {
-                height: calc(100vh - 300px);
-            }
         }
     </style>
 </head>
 <body>
-    <div class="top-bar">
-        <div class="logo-section">
-            <img src="logo.png" alt="Express Electric Inc." class="logo">
-        </div>
+    <aside class="side-panel">
+        <img src="logo.png" alt="Express Electric Inc." class="logo">
         <div class="hub-title">
             <h1>Electricians Hub</h1>
             <p>Daily calculators for estimators and project managers</p>
         </div>
-    </div>
+        <div class="side-footer">
+            <button type="button" class="version-button" onclick="openVersions()">Version 3.0 (12.25.26)</button>
+            <p class="copyright">Built for contractors, by contractors.<br>&copy; 2026 Shaya Birnbaum</p>
+        </div>
+    </aside>
 
     <div class="container">
         <div class="tabs-header">
@@ -498,13 +580,45 @@
         </div>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Electricians Hub. Built for contractors, by contractors.</p>
-        <p class="copyright">Version 2.0 (06.26.26) | &copy; 2026 Shaya Birnbaum</p>
-    </footer>
+    <dialog id="versions" class="versions" aria-labelledby="versions-title">
+        <div class="versions-head">
+            <h2 id="versions-title">Versions and changes</h2>
+            <button type="button" onclick="document.getElementById('versions').close()">Close</button>
+        </div>
+        <div id="versions-list"></div>
+    </dialog>
 
     <script>
+        // The list comes from CHANGELOG.md, so each change is written down in one place only
+        async function openVersions() {
+            const list = document.getElementById('versions-list');
+            document.getElementById('versions').showModal();
+            try {
+                const response = await fetch('CHANGELOG.md');
+                if (!response.ok) throw new Error(response.status);
+                const lines = (await response.text()).split(/\r?\n/);
+                list.replaceChildren();
+                let items = null;
+                for (const line of lines) {
+                    if (line.startsWith('## ')) {
+                        const heading = document.createElement('h3');
+                        heading.textContent = line.slice(3);
+                        items = document.createElement('ul');
+                        list.append(heading, items);
+                    } else if (line.startsWith('- ') && items) {
+                        const item = document.createElement('li');
+                        item.textContent = line.slice(2);
+                        items.append(item);
+                    }
+                }
+            } catch (error) {
+                list.textContent = 'The list of versions did not load. Close this and try again.';
+            }
+        }
+
         function openTab(evt, tabName) {
+            document.body.classList.toggle('tool-open', tabName !== 'home');
+
             // Hide all tab content
             const tabContents = document.querySelectorAll('.tab-content');
             tabContents.forEach(tab => {
