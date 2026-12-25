@@ -92,8 +92,10 @@ const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;
 let CO=new Map(),SV=new Map(),U,CL,PL,TW,ST,ready=false,items=[],act=-1,seq=0,recent=[];
 const shards=new Map();
 const n0=x=>x.toLocaleString('en-US');
-async function bytes(f,cb){const r=await fetch(f);if(!r.ok)throw Error(f);const rd=r.body.getReader(),d=new TextDecoder();let s='',n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;s+=d.decode(value,{stream:true});cb(n)}return JSON.parse(s+d.decode())}
-const J=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+// Works with or without a trailing slash on the page address
+const ROOT=location.pathname.replace(/[^/]*\.html$/,'').replace(/\/?$/,'/');
+async function bytes(f,cb){const r=await fetch(ROOT+f);if(!r.ok)throw Error(f);const rd=r.body.getReader(),d=new TextDecoder();let s='',n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;s+=d.decode(value,{stream:true});cb(n)}return JSON.parse(s+d.decode())}
+const J=f=>fetch(ROOT+f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
 const shard=s=>{if(!shards.has(s))shards.set(s,J('n/'+s+'.json').then(a=>new Map(a.map(r=>[r[0],r]))).catch(e=>{shards.delete(s);throw e}));return shards.get(s)};
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const EXP={st:['street','saint'],saint:['st'],ave:['avenue'],av:['avenue'],rd:['road'],dr:['drive'],ln:['lane'],ct:['court'],pl:['place'],blvd:['boulevard'],pkwy:['parkway'],hwy:['highway'],ter:['terrace'],terr:['terrace'],cir:['circle'],sq:['square'],tpke:['turnpike'],expy:['expressway'],rte:['route'],rt:['route'],mt:['mount'],ft:['fort'],trl:['trail'],ext:['extension'],xing:['crossing'],hts:['heights'],n:['north'],s:['south'],e:['east'],w:['west'],plz:['plaza'],cres:['crescent'],aly:['alley'],twp:['township']};

@@ -393,6 +393,7 @@
             <button class="tab-button" data-tab="wirecalc-v3" onclick="openTab(event, 'wirecalc-v3')">WireCalc V3</button>
             <button class="tab-button" data-tab="site-lighting" onclick="openTab(event, 'site-lighting')">Site Lighting Calc</button>
             <button class="tab-button" data-tab="backcalc" onclick="openTab(event, 'backcalc')">BackCalc</button>
+            <button class="tab-button" data-tab="utility-lookup" onclick="openTab(event, 'utility-lookup')">Utility Lookup</button>
             <a href="https://pka-git-master-sb-express-projects.vercel.app/dashboard" target="_blank" class="tab-button">SubFlow Dashboard ↗</a>
         </div>
 
@@ -430,6 +431,16 @@
                         <span class="tool-icon">💰</span>
                         <h2>BackCalc</h2>
                         <p>Reverse-engineer pricing. Input a target price and break down labor vs. material costs instantly.</p>
+                        <div class="tool-footer">
+                            <span class="tool-cta">Open Tool <span class="arrow">→</span></span>
+                        </div>
+                    </button>
+
+                    <!-- Utility Lookup -->
+                    <button class="tool-card" onclick="openTab(null, 'utility-lookup')">
+                        <span class="tool-icon">🔌</span>
+                        <h2>Utility Lookup</h2>
+                        <p>Type a New York or New Jersey address to see its electric utility and whether lines there are usually overhead or underground.</p>
                         <div class="tool-footer">
                             <span class="tool-cta">Open Tool <span class="arrow">→</span></span>
                         </div>
@@ -474,6 +485,11 @@
         <!-- BackCalc Tab -->
         <div id="backcalc" class="tab-content">
             <iframe src="https://sbexpress.github.io/backcalc/" class="tab-iframe"></iframe>
+        </div>
+
+        <!-- Utility Lookup Tab (lazy: its address list is about 8 MB, so it loads only when opened) -->
+        <div id="utility-lookup" class="tab-content">
+            <iframe src="utility-lookup/" class="tab-iframe" loading="lazy" title="Utility Lookup"></iframe>
         </div>
 
         <!-- Classic WireCalc Tab -->
